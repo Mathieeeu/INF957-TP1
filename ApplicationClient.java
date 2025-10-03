@@ -136,11 +136,23 @@ public class ApplicationClient {
      */
     public static void main(String[] args) {
         
-        String hostname = "127.0.0.1";
-        int port = 3456;
-        String fichCommande = "commandes.txt";
-        String fichSortie = "result.txt";
+        if (args.length != 4) {
+            System.err.println("Usage: java ApplicationClient <hostname> <port> <fichier_commandes> <fichier_sortie>");
+            System.exit(1);
+        }
 
+        String hostname = args[0];
+        int port;
+        try {
+            port = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            System.err.println("Erreur: Le port doit être un nombre entier");
+            System.exit(1);
+            return;
+        }
+
+        String fichCommande = args[2];
+        String fichSortie = args[3];
 
         ApplicationClient client = new ApplicationClient(hostname, port);
         client.initialise(fichCommande, fichSortie);
